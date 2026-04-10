@@ -183,3 +183,38 @@ class TestMCPServer:
         from mcp_kicad import mcp_server
 
         assert hasattr(mcp_server, "board_resource")
+
+    def test_create_net_tool_exists(self):
+        from mcp_kicad import mcp_server
+
+        assert hasattr(mcp_server, "create_net")
+
+    def test_move_footprint_tool_exists(self):
+        from mcp_kicad import mcp_server
+
+        assert hasattr(mcp_server, "move_footprint")
+
+    def test_create_track_tool_exists(self):
+        from mcp_kicad import mcp_server
+
+        assert hasattr(mcp_server, "create_track")
+
+    def test_create_via_tool_exists(self):
+        from mcp_kicad import mcp_server
+
+        assert hasattr(mcp_server, "create_via")
+
+    def test_create_zone_tool_exists(self):
+        from mcp_kicad import mcp_server
+
+        assert hasattr(mcp_server, "create_zone")
+
+    def test_create_text_tool_exists(self):
+        from mcp_kicad import mcp_server
+
+        assert hasattr(mcp_server, "create_text")
+
+    def test_save_board_tool_exists(self):
+        from mcp_kicad import mcp_server
+
+        assert hasattr(mcp_server, "save_board")

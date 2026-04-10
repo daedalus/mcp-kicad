@@ -300,6 +300,221 @@ def get_project() -> dict:
     return services.board.get_project()
 
 
+# ============== Editing Tools ==============
+
+
+@mcp.tool()
+def create_net(name: str, netclass: str = "Default") -> dict:
+    """Create a new net on the board."""
+    return services.editing.create_net(name, netclass)
+
+
+@mcp.tool()
+def create_track(
+    start_x: float,
+    start_y: float,
+    end_x: float,
+    end_y: float,
+    width: float = 0.2,
+    layer: str = "F.Cu",
+    net: str = "",
+) -> dict:
+    """Create a track segment on the board."""
+    return services.editing.create_track(
+        start_x, start_y, end_x, end_y, width, layer, net
+    )
+
+
+@mcp.tool()
+def create_via(
+    x: float,
+    y: float,
+    diameter: float = 0.6,
+    drill: float = 0.3,
+    net: str = "",
+    layers: tuple[str, str] = ("F.Cu", "B.Cu"),
+) -> dict:
+    """Create a via on the board."""
+    return services.editing.create_via(x, y, diameter, drill, net, layers)
+
+
+@mcp.tool()
+def create_text(
+    text: str,
+    x: float,
+    y: float,
+    layer: str = "F.Silkscreen",
+    size: float = 1.0,
+    thickness: float = 0.15,
+    rotation: float = 0,
+) -> dict:
+    """Create a text element on the board."""
+    return services.editing.create_text(text, x, y, layer, size, thickness, rotation)
+
+
+@mcp.tool()
+def create_circle(
+    x: float,
+    y: float,
+    radius: float,
+    layer: str = "F.Courtyard",
+    line_width: float = 0.1,
+    filled: bool = False,
+) -> dict:
+    """Create a circle on the board."""
+    return services.editing.create_circle(x, y, radius, layer, line_width, filled)
+
+
+@mcp.tool()
+def create_rectangle(
+    x: float,
+    y: float,
+    width: float,
+    height: float,
+    rotation: float = 0,
+    layer: str = "F.Courtyard",
+    line_width: float = 0.1,
+    filled: bool = False,
+) -> dict:
+    """Create a rectangle on the board."""
+    return services.editing.create_rectangle(
+        x, y, width, height, rotation, layer, line_width, filled
+    )
+
+
+@mcp.tool()
+def create_arc(
+    center_x: float,
+    center_y: float,
+    start_x: float,
+    start_y: float,
+    end_x: float,
+    end_y: float,
+    layer: str = "F.Cu",
+    line_width: float = 0.2,
+) -> dict:
+    """Create an arc on the board."""
+    return services.editing.create_arc(
+        center_x, center_y, start_x, start_y, end_x, end_y, layer, line_width
+    )
+
+
+@mcp.tool()
+def create_line(
+    start_x: float,
+    start_y: float,
+    end_x: float,
+    end_y: float,
+    layer: str = "F.Silkscreen",
+    line_width: float = 0.1,
+) -> dict:
+    """Create a line segment on the board."""
+    return services.editing.create_line(
+        start_x, start_y, end_x, end_y, layer, line_width
+    )
+
+
+@mcp.tool()
+def move_item(item_id: str, x: float, y: float) -> dict:
+    """Move an item to a new position."""
+    return services.editing.move_item(item_id, x, y)
+
+
+@mcp.tool()
+def rotate_item(
+    item_id: str, angle: float, center_x: float = 0, center_y: float = 0
+) -> dict:
+    """Rotate an item."""
+    return services.editing.rotate_item(item_id, angle, center_x, center_y)
+
+
+@mcp.tool()
+def delete_item(item_id: str) -> dict:
+    """Delete an item from the board."""
+    return services.editing.delete_item(item_id)
+
+
+@mcp.tool()
+def create_zone(
+    net: str,
+    layer: str = "F.Cu",
+    boundary_points: list[dict[str, float]] | None = None,
+    priority: int = 0,
+) -> dict:
+    """Create a copper zone on the board."""
+    return services.editing.create_zone(net, layer, boundary_points, priority)
+
+
+@mcp.tool()
+def save_board(path: str | None = None) -> dict:
+    """Save the board to a file."""
+    return services.editing.save_board(path)
+
+
+@mcp.tool()
+def move_footprint(reference: str, x: float, y: float) -> dict:
+    """Move a footprint to a new position by reference."""
+    return services.editing.move_footprint(reference, x, y)
+
+
+@mcp.tool()
+def rotate_footprint(reference: str, angle: float) -> dict:
+    """Rotate a footprint by reference."""
+    return services.editing.rotate_footprint(reference, angle)
+
+
+@mcp.tool()
+def create_footprint(
+    reference: str,
+    value: str,
+    footprint: str,
+    x: float,
+    y: float,
+    rotation: float = 0,
+    layer: str = "F.Cu",
+) -> dict:
+    """Place a footprint on the board."""
+    return services.editing.create_footprint(
+        reference, value, footprint, x, y, rotation, layer
+    )
+
+
+@mcp.tool()
+def add_to_selection(item_id: str) -> dict:
+    """Add an item to the selection."""
+    return services.editing.add_to_selection(item_id)
+
+
+@mcp.tool()
+def clear_selection() -> dict:
+    """Clear the current selection."""
+    return services.editing.clear_selection()
+
+
+@mcp.tool()
+def get_selection() -> list[str]:
+    """Get the current selection."""
+    return services.editing.get_selection()
+
+
+@mcp.tool()
+def set_active_layer(layer: str) -> dict:
+    """Set the active layer."""
+    return services.editing.set_active_layer(layer)
+
+
+@mcp.tool()
+def refill_zones() -> dict:
+    """Refill all zones on the board."""
+    return services.editing.refill_zones()
+
+
+@mcp.tool()
+def get_item_by_id(item_id: str) -> dict | None:
+    """Get item details by ID."""
+    return services.editing.get_item_by_id(item_id)
+
+
 @mcp.resource("board://current")
 def board_resource() -> dict:
     """Get current board state as a resource."""

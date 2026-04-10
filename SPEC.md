@@ -1,28 +1,29 @@
 # SPEC.md — mcp-kicad
 
 ## Purpose
-An MCP (Model Context Protocol) server that exposes KiCad PCB Editor functionality via the kicad-python IPC API bindings. This server allows LLMs and other MCP clients to interact with a running KiCad instance to inspect, analyze, and modify PCB designs.
+An MCP (Model Context Protocol) server that exposes KiCad PCB Editor functionality via the kicad-python IPC API bindings. This server allows LLMs and other MCP clients to interact with a running KiCad instance to inspect, analyze, and fully create/modify PCB designs.
 
 ## Scope
 
 ### In Scope
 - Connection management to a running KiCad instance (via IPC API)
 - Board inspection: retrieve board metadata, layers, settings
-- Footprint operations: list, search, get properties
-- Net operations: list nets, netclasses, get net info
-- Netclass operations: list and get properties
-- Zone operations: list and get properties
-- Track/via operations: list and get properties
-- Pad operations: list and get properties
-- Text/shape operations: list and get properties
-- Schematic/Sheet operations (if accessible via IPC)
-- Document management: open boards, save, close
+- Board editing: create/edit board properties, settings
+- Footprint operations: list, search, get properties, place footprints, move, rotate
+- Net operations: create nets, list nets, netclasses, get net info
+- Netclass operations: create, list and get properties
+- Zone operations: create zones, list and get properties, refill
+- Track/via operations: create tracks/vias, list and get properties
+- Pad operations: list and get properties, modify pad connections
+- Text/shape operations: create text/shapes, list and get properties
+- Selection operations: add, remove, clear selection
+- Document management: new board, open boards, save, close
 - Project management: get project info
 - General utilities: version info, text-to-shapes
+- Layer management: set active layer, enable/disable layers
 
 ### Not In Scope
-- Footprint library management (create/edit footprints)
-- PCB layout editing (placing/moving elements) - future consideration
+- Footprint library management (create/edit footprint libraries)
 - Plotting/Export operations (not supported by IPC API in KiCad 9/10)
 - Running headless without kicad-cli
 - Schematic symbol operations (separate tool)
@@ -34,55 +35,83 @@ An MCP (Model Context Protocol) server that exposes KiCad PCB Editor functionali
 #### Connection Management
 - `connect_kicad` - Connect to a running KiCad instance
 - `check_connection` - Verify connection status and KiCad version
+- `open_board` - Open a board file in KiCad
+- `new_board` - Create a new board
+- `save_board` - Save the current board
+- `close_board` - Close the current board
 
 #### Board Operations
 - `get_board_info` - Retrieve board metadata (title, date, company, etc.)
+- `set_board_info` - Set board metadata (title, date, company, etc.)
 - `get_board_design_settings` - Get design rules, constraints
+- `set_board_design_settings` - Set design rules, constraints
 - `get_layers` - List all PCB layers with properties
-- `get_properties` - Get arbitrary board properties
+- `set_active_layer` - Set the active layer
+- `set_layer_enabled` - Enable/disable a layer
+
+#### Net Operations
+- `list_nets` - List all nets on the board
+- `get_net` - Get detailed net information (connected pads, tracks)
+- `create_net` - Create a new net
+- `delete_net` - Delete a net
+- `list_netclasses` - List all netclasses
+- `create_netclass` - Create a new netclass
+- `set_net_netclass` - Assign a net to a netclass
 
 #### Footprint Operations
 - `list_footprints` - List all footprints on the board
 - `get_footprint` - Get detailed footprint properties
 - `search_footprints` - Search footprints by reference designator or value
-- `get_footprint_position` - Get X,Y position of a footprint
-- `get_footprint_pads` - Get all pads for a specific footprint
+- `place_footprint` - Place a footprint from library onto the board
+- `move_footprint` - Move a footprint to a new position
+- `rotate_footprint` - Rotate a footprint
+- `flip_footprint` - Flip a footprint to the opposite side
+- `delete_footprint` - Delete a footprint from the board
 
-#### Net Operations
-- `list_nets` - List all nets on the board
-- `get_net` - Get detailed net information (connected pads, tracks)
-- `get_net_by_name` - Find net by name
-- `get_netclass` - Get netclass properties
-- `list_netclasses` - List all netclasses
+#### Track/Via Operations
+- `list_tracks` - List all tracks on the board
+- `create_track` - Create a new track segment
+- `delete_track` - Delete a track
+- `list_vias` - List all vias on the board
+- `create_via` - Create a new via
+- `delete_via` - Delete a via
 
 #### Zone Operations
 - `list_zones` - List all zones on the board
 - `get_zone` - Get detailed zone properties
-
-#### Track/Via Operations
-- `list_tracks` - List all tracks on the board
-- `list_vias` - List all vias on the board
+- `create_zone` - Create a new copper zone
+- `set_zone_net` - Assign a net to a zone
+- `set_zone_boundary` - Set zone boundary points
+- `refill_zones` - Refill all zones on the board
+- `delete_zone` - Delete a zone
 
 #### Pad Operations
 - `list_pads` - List all pads across all footprints
 - `get_pad` - Get detailed pad properties
+- `set_pad_net` - Assign a net to a pad
+- `set_pad_shape` - Change pad shape
+- `set_pad_size` - Change pad size
 
 #### Text/Shape Operations
 - `list_texts` - List all text elements
 - `list_shapes` - List all graphic shapes
+- `create_text` - Create a new text element
+- `create_shape` - Create a new graphic shape (line, arc, circle, rectangle)
+- `move_text` - Move text to new position
+- `delete_text` - Delete text
+- `delete_shape` - Delete a shape
 
-#### Document Operations
-- `open_board` - Open a board file (headless mode)
-- `save_board` - Save the current board
-- `close_board` - Close the current board
-
-#### Project Operations
-- `get_project` - Get project information
+#### Selection Operations
+- `get_selection` - Get currently selected items
+- `add_to_selection` - Add items to selection
+- `remove_from_selection` - Remove items from selection
+- `clear_selection` - Clear all selections
 
 #### Utility Operations
 - `get_version` - Get KiCad version
 - `get_text_extents` - Calculate text bounding box
 - `get_text_as_shapes` - Convert text to polygon shapes
+- `get_item_bounding_box` - Get bounding box of an item
 
 ### MCP Resources
 - `board://current` - Current board state as resource
