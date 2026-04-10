@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mcp-kicad": {
+      "command": "mcp-kicad",
+      "env": {}
+    }
+  }
+}
